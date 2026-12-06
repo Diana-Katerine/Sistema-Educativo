@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Institucional - Aprendices y Programas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Sistema Institucional</h1>
+            <div id="health-status" class="status-badge">Verificando servidor...</div>
+        </div>
+    </header>
+
+    <main>
+        <div id="mensaje-alerta" class="alerta oculto" role="alert"></div>
+
+        <nav class="tabs">
+            <button type="button" class="tab-btn active" data-tab="aprendices">Aprendices</button>
+            <button type="button" class="tab-btn" data-tab="programas">Programas</button>
+        </nav>
+
+        <!-- Sección Aprendices -->
+        <section id="tab-aprendices" class="tab-panel active">
+            <div class="card">
+                <h2 id="titulo-form-aprendiz">Registrar Aprendiz</h2>
+                <form id="form-aprendiz">
+                    <input type="hidden" id="aprendiz-id">
+                    <div class="grid-form">
+                        <label>
+                            Documento *
+                            <input type="text" id="aprendiz-documento" required>
+                        </label>
+                        <label>
+                            Nombres *
+                            <input type="text" id="aprendiz-nombres" required>
+                        </label>
+                        <label>
+                            Apellidos *
+                            <input type="text" id="aprendiz-apellidos" required>
+                        </label>
+                        <label>
+                            Correo *
+                            <input type="email" id="aprendiz-correo" required>
+                        </label>
+                        <label>
+                            Teléfono
+                            <input type="text" id="aprendiz-telefono">
+                        </label>
+                        <label>
+                            Fecha de Nacimiento
+                            <input type="date" id="aprendiz-fechaNacimiento">
+                        </label>
+                        <label>
+                            Ciudad
+                            <input type="text" id="aprendiz-ciudad">
+                        </label>
+                        <label>
+                            Estado *
+                            <select id="aprendiz-estado" required>
+                                <option value="Activo">Activo</option>
+                                <option value="Inactivo">Inactivo</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="acciones-form">
+                        <button type="submit" id="btn-guardar-aprendiz">Guardar Aprendiz</button>
+                        <button type="button" id="btn-cancelar-aprendiz" class="btn-secundario oculto">Cancelar Edición</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="barra-busqueda">
+                    <h2>Listado de Aprendices</h2>
+                    <div class="buscador">
+                        <input type="text" id="input-buscar-aprendiz" placeholder="Buscar por nombre, apellido o documento...">
+                        <button type="button" id="btn-buscar-aprendiz">Buscar</button>
+                        <button type="button" id="btn-limpiar-busqueda" class="btn-secundario">Ver Todos</button>
+                    </div>
+                </div>
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Documento</th>
+                                <th>Nombres</th>
+                                <th>Apellidos</th>
+                                <th>Correo</th>
+                                <th>Teléfono</th>
+                                <th>Fecha Nac.</th>
+                                <th>Ciudad</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-aprendices"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Programas -->
+        <section id="tab-programas" class="tab-panel">
+            <div class="card">
+                <h2 id="titulo-form-programa">Registrar Programa</h2>
+                <form id="form-programa">
+                    <input type="hidden" id="programa-id">
+                    <div class="grid-form">
+                        <label>
+                            Nombre *
+                            <input type="text" id="programa-nombre" required>
+                        </label>
+                        <label>
+                            Código *
+                            <input type="text" id="programa-codigo" required>
+                        </label>
+                        <label>
+                            Nivel *
+                            <select id="programa-nivel" required>
+                                <option value="Técnico">Técnico</option>
+                                <option value="Tecnólogo">Tecnólogo</option>
+                            </select>
+                        </label>
+                        <label>
+                            Duración (meses) *
+                            <input type="number" id="programa-duracion" min="1" required>
+                        </label>
+                        <label>
+                            Estado *
+                            <select id="programa-estado" required>
+                                <option value="true">Activo</option>
+                                <option value="false">Inactivo</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="acciones-form">
+                        <button type="submit" id="btn-guardar-programa">Guardar Programa</button>
+                        <button type="button" id="btn-cancelar-programa" class="btn-secundario oculto">Cancelar Edición</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Listado de Programas</h2>
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Código</th>
+                                <th>Nivel</th>
+                                <th>Duración (meses)</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-programas"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
